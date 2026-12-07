@@ -11,6 +11,22 @@ class WorksControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "index lists works by date, newest first, with id as tie-breaker" do
+    Work.delete_all
+    project = projects(:one)
+    user = users(:one)
+
+    newer = Work.create!(project: project, user: user, date: Date.new(2025, 3, 10))
+    same_date_later = Work.create!(project: project, user: user, date: Date.new(2025, 3, 10))
+    older_created_later = Work.create!(project: project, user: user, date: Date.new(2025, 3, 1))
+
+    get works_url(format: :json)
+    assert_response :success
+
+    ids = response.parsed_body.map { |work| work["id"] }
+    assert_equal [ same_date_later.id, newer.id, older_created_later.id ], ids
+  end
+
   test "should get new" do
     get new_work_url
     assert_response :success
