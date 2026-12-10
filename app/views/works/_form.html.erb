@@ -18,90 +18,90 @@
 
   <!-- Project Selection -->
   <div class="space-y-3">
-    <%= form.label :project_id, "Project *", class: "block text-sm font-semibold text-gray-200 mb-3" %>
+    <%= form.label :project_id, "Project *", class: "block text-sm font-semibold text-plum-200 mb-3" %>
     <%= form.select :project_id, @project_options,
         {
           include_blank: "Select a project...",
           prompt: "Select a project..."
         },
         {
-          class: "w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
+          class: "w-full bg-plum-800 border border-plum-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors"
         }
     %>
-    <p class="text-sm text-gray-400">Choose which project this work session belongs to</p>
+    <p class="text-sm text-plum-400">Choose which project this work session belongs to</p>
   </div>
 
   <!-- Date -->
   <div class="space-y-3">
-    <%= form.label :date, "Date *", class: "block text-sm font-semibold text-gray-200" %>
+    <%= form.label :date, "Date *", class: "block text-sm font-semibold text-plum-200" %>
     <%= form.date_field :date,
-        class: "w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors" %>
-    <p class="text-sm text-gray-400">When did you perform this work?</p>
+        class: "w-full bg-plum-800 border border-plum-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors" %>
+    <p class="text-sm text-plum-400">When did you perform this work?</p>
   </div>
 
   <!-- Description -->
   <div class="space-y-3">
-    <%= form.label :description, "Description", class: "block text-sm font-semibold text-gray-200" %>
+    <%= form.label :description, "Description", class: "block text-sm font-semibold text-plum-200" %>
     <%= form.text_area :description,
         rows: 3,
         placeholder: "What did you work on? (optional)",
-        class: "w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors resize-none" %>
-    <p class="text-sm text-gray-400">Brief description of the work performed</p>
+        class: "w-full bg-plum-800 border border-plum-700 rounded-lg px-4 py-3 text-white placeholder-plum-500 focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors resize-none" %>
+    <p class="text-sm text-plum-400">Brief description of the work performed</p>
   </div>
 
   <!-- Duration Section -->
   <div class="space-y-6">
     <div>
-      <h3 class="text-lg font-semibold text-gray-200 mb-3">Duration</h3>
-      <p class="text-sm text-gray-400 mb-4">Set initial duration or leave at 0 to start timing immediately</p>
+      <h3 class="text-lg font-semibold text-plum-200 mb-3">Duration</h3>
+      <p class="text-sm text-plum-400 mb-4">Set initial duration or leave at 0 to start timing immediately</p>
     </div>
 
     <!-- Duration Input Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-gray-800 rounded-lg p-4 border border-gray-700">
-        <%= form.label :duration_hours, "Hours", class: "block text-sm font-medium text-gray-300 mb-2 text-center" %>
+      <div class="bg-plum-800 rounded-lg p-4 border border-plum-700">
+        <%= form.label :duration_hours, "Hours", class: "block text-sm font-medium text-plum-300 mb-2 text-center" %>
         <%= form.number_field :duration_hours,
             value: hours,
             min: 0,
-            class: "w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-white text-center text-xl font-mono focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors" %>
+            class: "w-full bg-plum-900 border border-plum-600 rounded-lg px-3 py-2 text-white text-center text-xl font-mono focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors" %>
       </div>
-      <div class="bg-gray-800 rounded-lg p-4 border border-gray-700">
-        <%= form.label :duration_minutes, "Minutes", class: "block text-sm font-medium text-gray-300 mb-2 text-center" %>
+      <div class="bg-plum-800 rounded-lg p-4 border border-plum-700">
+        <%= form.label :duration_minutes, "Minutes", class: "block text-sm font-medium text-plum-300 mb-2 text-center" %>
         <%= form.number_field :duration_minutes,
             value: minutes,
             min: 0,
             max: 59,
-            class: "w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-white text-center text-xl font-mono focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors" %>
+            class: "w-full bg-plum-900 border border-plum-600 rounded-lg px-3 py-2 text-white text-center text-xl font-mono focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors" %>
       </div>
-      <div class="bg-gray-800 rounded-lg p-4 border border-gray-700">
-        <%= form.label :duration_seconds, "Seconds", class: "block text-sm font-medium text-gray-300 mb-2 text-center" %>
+      <div class="bg-plum-800 rounded-lg p-4 border border-plum-700">
+        <%= form.label :duration_seconds, "Seconds", class: "block text-sm font-medium text-plum-300 mb-2 text-center" %>
         <%= form.number_field :duration_seconds,
             value: seconds,
             min: 0,
             max: 59,
-            class: "w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-white text-center text-xl font-mono focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors" %>
+            class: "w-full bg-plum-900 border border-plum-600 rounded-lg px-3 py-2 text-white text-center text-xl font-mono focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors" %>
       </div>
     </div>
 
     <!-- Quick Duration Buttons -->
     <div class="space-y-3">
-      <h4 class="text-sm font-medium text-gray-300">Quick durations:</h4>
+      <h4 class="text-sm font-medium text-plum-300">Quick durations:</h4>
       <div class="flex flex-wrap gap-2">
-        <button type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(0, 15, 0)">15m</button>
-        <button type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(0, 30, 0)">30m</button>
-        <button type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(1, 0, 0)">1h</button>
-        <button type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(2, 0, 0)">2h</button>
-        <button type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(4, 0, 0)">4h</button>
+        <button type="button" class="bg-plum-800 hover:bg-plum-700 text-plum-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(0, 15, 0)">15m</button>
+        <button type="button" class="bg-plum-800 hover:bg-plum-700 text-plum-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(0, 30, 0)">30m</button>
+        <button type="button" class="bg-plum-800 hover:bg-plum-700 text-plum-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(1, 0, 0)">1h</button>
+        <button type="button" class="bg-plum-800 hover:bg-plum-700 text-plum-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(2, 0, 0)">2h</button>
+        <button type="button" class="bg-plum-800 hover:bg-plum-700 text-plum-300 px-3 py-2 rounded-lg text-sm font-medium transition-colors" onclick="setDuration(4, 0, 0)">4h</button>
       </div>
     </div>
 
     <!-- Timer Mode Info -->
-    <div class="bg-orange-900/20 border border-orange-800/30 rounded-lg p-4">
+    <div class="bg-purple-900/20 border border-purple-800/30 rounded-lg p-4">
       <div class="flex items-start gap-3">
-        <div class="w-5 h-5 text-orange-400 mt-0.5">💡</div>
+        <div class="w-5 h-5 text-purple-400 mt-0.5">💡</div>
         <div>
-          <h4 class="text-orange-300 font-medium mb-1">Timer Mode</h4>
-          <p class="text-orange-200/80 text-sm">
+          <h4 class="text-purple-300 font-medium mb-1">Timer Mode</h4>
+          <p class="text-purple-200/80 text-sm">
             If you set duration to 0:00:00, the work session will start timing immediately when created.
             This is perfect for starting a new task right away.
           </p>
@@ -111,12 +111,12 @@
   </div>
 
   <!-- Form Actions -->
-  <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-800">
+  <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-plum-800">
     <% label = work.persisted? ? "Update Work Session" : "Create Work Session" %>
     <%= form.submit label,
-        class: "flex-1 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors" %>
+        class: "flex-1 bg-purple-600 hover:bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold transition-colors" %>
     <%= link_to "Cancel", works_path,
-        class: "bg-gray-700 hover:bg-gray-600 text-gray-300 px-6 py-3 rounded-lg font-medium transition-colors text-center" %>
+        class: "bg-plum-700 hover:bg-plum-600 text-plum-300 px-6 py-3 rounded-lg font-medium transition-colors text-center" %>
   </div>
 <% end %>
 

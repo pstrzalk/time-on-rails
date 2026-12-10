@@ -21,43 +21,83 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-gray-950 text-white min-h-screen">
+  <body class="bg-plum-950 text-white min-h-screen antialiased">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(147,51,234,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(192,38,211,0.08),transparent_50%)]"></div>
+
     <% if current_user %>
-      <!-- Header -->
-      <header class="bg-gray-900 border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-6 py-4">
-          <div class="flex justify-between items-center">
-            <div class="flex items-center space-x-8">
-              <h1 class="text-2xl font-bold text-white">Time Tracking</h1>
-              <nav class="hidden md:flex space-x-6">
-                <%= link_to "Works", works_path, class: "#{request.path == works_path ? 'text-orange-400 font-medium border-b-2 border-orange-400 pb-1' : 'text-gray-300 hover:text-white transition-colors'}" %>
-                <%= link_to "Projects", projects_path, class: "#{request.path == projects_path ? 'text-orange-400 font-medium border-b-2 border-orange-400 pb-1' : 'text-gray-300 hover:text-white transition-colors'}" %>
-                <%= link_to "Reports", reports_path, class: "#{request.path == reports_path ? 'text-orange-400 font-medium border-b-2 border-orange-400 pb-1' : 'text-gray-300 hover:text-white transition-colors'}" %>
-                <%= link_to "Analytics", analytics_path, class: "#{request.path == analytics_path ? 'text-orange-400 font-medium border-b-2 border-orange-400 pb-1' : 'text-gray-300 hover:text-white transition-colors'}" %>
-              </nav>
-            </div>
-            <div class="flex items-center space-x-4">
-              <%= link_to "+ New Project", new_project_path, class: "px-4 py-2 rounded-lg font-medium transition-colors" %>
-              <%= link_to "+ New work", new_work_path, class: "bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-lg font-medium transition-colors" %>
-              <%= link_to "Log out", destroy_user_session_path, data: { 'turbo-method' => :delete }, class: "text-gray-300 hover:text-white transition-colors" %>
+      <% nav_items = [
+           [ "Works", works_path, "works", "⏱" ],
+           [ "Projects", projects_path, "projects", "📁" ],
+           [ "Reports", reports_path, "reports", "📊" ],
+           [ "Analytics", analytics_path, "analytics", "📈" ]
+         ] %>
+
+      <!-- Sidebar (desktop) -->
+      <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col bg-plum-900/80 backdrop-blur border-r border-plum-800">
+        <div class="flex items-center gap-3 px-6 h-16 border-b border-plum-800">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-500 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-purple-900/50">
+            <span class="text-white text-lg">⏱</span>
+          </div>
+          <span class="text-lg font-bold tracking-tight">Time On Rails</span>
+        </div>
+
+        <div class="px-4 pt-6 space-y-2">
+          <%= link_to "+ New work", new_work_path, class: "block w-full text-center bg-purple-600 hover:bg-purple-500 text-white px-4 py-2.5 rounded-lg font-semibold shadow-lg shadow-purple-900/40 transition-colors" %>
+          <%= link_to "+ New Project", new_project_path, class: "block w-full text-center border border-plum-700 hover:border-purple-500 hover:text-white text-plum-200 px-4 py-2.5 rounded-lg font-medium transition-colors" %>
+        </div>
+
+        <nav class="flex-1 px-4 pt-6 space-y-1" aria-label="Main">
+          <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-plum-500">Menu</p>
+          <% nav_items.each do |label, path, controller, icon| %>
+            <%= nav_link_to label, path, controller: controller, icon: icon %>
+          <% end %>
+        </nav>
+
+        <div class="border-t border-plum-800 p-4">
+          <div class="flex items-center gap-3 px-2">
+            <div class="w-8 h-8 shrink-0 rounded-full bg-purple-700 flex items-center justify-center text-sm font-semibold uppercase"><%= current_user.email.first %></div>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm text-plum-200" title="<%= current_user.email %>"><%= current_user.email %></p>
+              <%= link_to "Log out", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-xs text-plum-400 hover:text-purple-300 transition-colors" %>
             </div>
           </div>
         </div>
+      </aside>
+
+      <!-- Top bar (mobile) -->
+      <header class="lg:hidden sticky top-0 z-40 bg-plum-900/90 backdrop-blur border-b border-plum-800">
+        <div class="flex items-center justify-between gap-4 px-4 h-14">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-fuchsia-600 flex items-center justify-center">
+              <span class="text-white">⏱</span>
+            </div>
+            <span class="font-bold tracking-tight">Time On Rails</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <%= link_to "+ New work", new_work_path, class: "bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors" %>
+            <%= link_to "+ New Project", new_project_path, class: "hidden sm:inline-block border border-plum-700 hover:border-purple-500 text-plum-200 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors" %>
+            <%= link_to "Log out", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-sm text-plum-400 hover:text-purple-300 transition-colors" %>
+          </div>
+        </div>
+        <nav class="flex gap-1 overflow-x-auto px-4 pb-3" aria-label="Main">
+          <% nav_items.each do |label, path, controller, icon| %>
+            <%= nav_link_to label, path, controller: controller, icon: icon %>
+          <% end %>
+        </nav>
       </header>
     <% end %>
 
-    <main>
-
+    <main class="<%= 'lg:pl-64' if current_user %>">
       <% if notice.present? %>
-        <div class="fixed top-20 left-4 right-4 z-50 text-center"
+        <div class="fixed top-6 left-4 right-4 z-50 text-center <%= 'lg:left-64' if current_user %>"
            id="notice"
            data-controller="notices"
            data-action="click->notices#hide">
-          <div class="max-w-md mx-auto bg-orange-600 text-white p-3 font-medium rounded-lg cursor-pointer shadow-lg"><%= notice %></div>
+          <div class="max-w-md mx-auto bg-purple-600 text-white px-4 py-3 font-medium rounded-lg cursor-pointer shadow-xl shadow-purple-950/60 ring-1 ring-purple-400/40"><%= notice %></div>
         </div>
       <% end %>
 
-      <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
         <%= yield %>
       </div>
     </main>

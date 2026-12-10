@@ -13,26 +13,26 @@ module PaginationHelper
       # Previous link
       if current_page > 1
         links << link_to("Previous", works_path(base_params.merge(page: current_page - 1)),
-          class: "px-3 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors")
+          class: "px-3 py-2 text-sm text-plum-400 hover:text-white hover:bg-plum-800 rounded-lg transition-colors")
       end
 
       # Page numbers
       pages.each do |page|
         if page == :gap
-          links << content_tag(:span, "...", class: "px-3 py-2 text-gray-500")
+          links << content_tag(:span, "...", class: "px-3 py-2 text-plum-500")
         elsif page == current_page
           links << content_tag(:span, page.to_s,
-            class: "px-3 py-2 text-sm bg-orange-500 text-white rounded-lg font-medium")
+            class: "px-3 py-2 text-sm bg-purple-600 text-white rounded-lg font-medium")
         else
           links << link_to(page.to_s, works_path(base_params.merge(page: page)),
-            class: "px-3 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors")
+            class: "px-3 py-2 text-sm text-plum-400 hover:text-white hover:bg-plum-800 rounded-lg transition-colors")
         end
       end
 
       # Next link
       if current_page < total_pages
         links << link_to("Next", works_path(base_params.merge(page: current_page + 1)),
-          class: "px-3 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors")
+          class: "px-3 py-2 text-sm text-plum-400 hover:text-white hover:bg-plum-800 rounded-lg transition-colors")
       end
 
       safe_join(links)

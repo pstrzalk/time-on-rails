@@ -12,17 +12,17 @@
   <% end %>
 
   <div class="space-y-3">
-    <%= form.label :name, "Name *", class: "block text-sm font-semibold text-gray-200 mb-3" %>
-    <%= form.text_field :name, class: ["w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors", {"border-gray-400 focus:outline-blue-600": project.errors[:name].none?, "border-red-400 focus:outline-red-600": project.errors[:name].any?}] %>
+    <%= form.label :name, "Name *", class: "block text-sm font-semibold text-plum-200 mb-3" %>
+    <%= form.text_field :name, class: ["w-full bg-plum-800 border border-plum-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors", {"border-plum-400 focus:outline-purple-600": project.errors[:name].none?, "border-red-400 focus:outline-red-600": project.errors[:name].any?}] %>
   </div>
 
 
-  <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-800">
+  <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-plum-800">
     <% label = project.persisted? ? "Update Project" : "Create Project" %>
     <%= form.submit label,
-        class: "flex-1 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors" %>
+        class: "flex-1 bg-purple-600 hover:bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold transition-colors" %>
     <%= link_to "Cancel", works_path,
-        class: "bg-gray-700 hover:bg-gray-600 text-gray-300 px-6 py-3 rounded-lg font-medium transition-colors text-center" %>
+        class: "bg-plum-700 hover:bg-plum-600 text-plum-300 px-6 py-3 rounded-lg font-medium transition-colors text-center" %>
   </div>
 
 <% end %>

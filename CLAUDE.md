@@ -83,7 +83,8 @@ bin/rails db:seed         # Load seed data
 - Authentication: Devise routes at `/users`
 
 ### Frontend
-- Tailwind CSS for styling
+- Tailwind CSS for styling, purple theme: surfaces/borders/muted text use the custom `plum` palette (defined with `@theme` in `app/assets/tailwind/application.css`), accents use Tailwind's `purple`
+- Layout: fixed left sidebar on `lg+`, sticky top bar with horizontal nav below; nav links go through `nav_link_to` in `ApplicationHelper`
 - Stimulus controllers for JavaScript interactions
 - Turbo for SPA-like navigation
 - ERB templates with responsive design

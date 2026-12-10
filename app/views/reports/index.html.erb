@@ -1,19 +1,19 @@
 <!-- Report Header -->
-<div class="bg-gray-900 rounded-xl p-6 border border-gray-800 shadow-lg mb-8">
+<div class="bg-plum-900 rounded-xl p-6 border border-plum-800 shadow-lg mb-8">
   <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
     <div>
       <h1 class="text-2xl font-bold text-white">Report for <%= Date::MONTHNAMES[@month.to_i] %> <%= @year %></h1>
-      <p class="text-gray-400 mt-1">Time breakdown by project</p>
+      <p class="text-plum-400 mt-1">Time breakdown by project</p>
     </div>
 
     <div class="flex items-center gap-2">
       <% prev_month = @month.to_i == 1 ? 12 : @month.to_i - 1 %>
       <% prev_year = @month.to_i == 1 ? @year.to_i - 1 : @year.to_i %>
-      <%= link_to "← Previous Month", reports_path(month: prev_month, year: prev_year), class: "bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-medium transition-colors" %>
+      <%= link_to "← Previous Month", reports_path(month: prev_month, year: prev_year), class: "bg-plum-700 hover:bg-plum-600 text-white px-4 py-2 rounded-lg font-medium transition-colors" %>
 
       <% next_month = @month.to_i == 12 ? 1 : @month.to_i + 1 %>
       <% next_year = @month.to_i == 12 ? @year.to_i + 1 : @year.to_i %>
-      <%= link_to "Next Month →", reports_path(month: next_month, year: next_year), class: "bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-medium transition-colors" %>
+      <%= link_to "Next Month →", reports_path(month: next_month, year: next_year), class: "bg-plum-700 hover:bg-plum-600 text-white px-4 py-2 rounded-lg font-medium transition-colors" %>
     </div>
   </div>
 </div>
@@ -22,30 +22,30 @@
 <div class="space-y-4">
   <% if @reports.any? %>
     <div class="flex justify-between items-center mb-6">
-      <h2 class="text-xl font-semibold text-gray-200">Project Summary</h2>
-      <div class="text-sm text-gray-400"><%= pluralize(@reports.length, 'project') %> with time logged</div>
+      <h2 class="text-xl font-semibold text-plum-200">Project Summary</h2>
+      <div class="text-sm text-plum-400"><%= pluralize(@reports.length, 'project') %> with time logged</div>
     </div>
 
     <% total_time = @reports.sum { |r| r.total_duration.to_i } %>
 
     <!-- Total Time Card -->
-    <div class="bg-orange-900/20 border border-orange-800/30 rounded-xl p-6 mb-6">
+    <div class="bg-purple-900/20 border border-purple-800/30 rounded-xl p-6 mb-6">
       <div class="text-center">
-        <div class="text-3xl font-bold text-orange-400"><%= time_description(total_time) %></div>
+        <div class="text-3xl font-bold text-purple-400"><%= time_description(total_time) %></div>
       </div>
     </div>
 
     <% @reports.each do |work| %>
       <!-- Project Report Entry -->
-      <div class="bg-gray-900 rounded-xl p-6 border border-gray-800 shadow-lg hover:border-gray-700 transition-colors">
+      <div class="bg-plum-900 rounded-xl p-6 border border-plum-800 shadow-lg hover:border-plum-700 transition-colors">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex-1">
             <h3 class="text-white text-2xl font-semibold mb-2"><%= work.project_name %></h3>
           </div>
           <div class="flex flex-col lg:flex-row items-start lg:items-center gap-4">
             <div class="text-right">
-              <div class="text-2xl font-semibold text-gray-300"><%= time_description(work.total_duration.to_i) %></div>
-              <div class="text-sm text-gray-400">
+              <div class="text-2xl font-semibold text-plum-300"><%= time_description(work.total_duration.to_i) %></div>
+              <div class="text-sm text-plum-400">
                 <%= number_to_percentage((work.total_duration.to_f / total_time.to_f) * 100, precision: 1) %> of total
               </div>
             </div>
@@ -54,8 +54,8 @@
       </div>
     <% end %>
   <% else %>
-    <div class="bg-gray-900 rounded-xl p-8 border border-gray-800 text-center">
-      <p class="text-gray-400 text-lg">No time logged for <%= Date::MONTHNAMES[@month.to_i] %> <%= @year %>.</p>
+    <div class="bg-plum-900 rounded-xl p-8 border border-plum-800 text-center">
+      <p class="text-plum-400 text-lg">No time logged for <%= Date::MONTHNAMES[@month.to_i] %> <%= @year %>.</p>
     </div>
   <% end %>
 </div>

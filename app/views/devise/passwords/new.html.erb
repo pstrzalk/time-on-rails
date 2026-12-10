@@ -1,6 +1,6 @@
 <div class="min-h-full flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
   <div class="max-w-md w-full space-y-8">
-    <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-100">Forgot your password?</h2>
+    <h2 class="mt-6 text-center text-3xl font-extrabold text-plum-100">Forgot your password?</h2>
 
     <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, data: { turbo: false } }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
@@ -14,11 +14,11 @@
                               autofocus: true,
                               autocomplete: "email",
                               placeholder: "Email address",
-                              class: "appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-100 focus:outline-none focus:ring-gray-100 focus:border-gray-100 focus:z-10 sm:text-sm" %>
+                              class: "appearance-none rounded-md relative block w-full px-3 py-2 border border-plum-300 placeholder-plum-500 text-plum-100 focus:outline-none focus:ring-plum-100 focus:border-plum-100 focus:z-10 sm:text-sm" %>
           </div>
         </div>
         <div class="actions">
-          <%= f.submit "Send me reset password instructions", class: "group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+          <%= f.submit "Send me reset password instructions", class: "group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500" %>
         </div>
       </div>
     <% end %>

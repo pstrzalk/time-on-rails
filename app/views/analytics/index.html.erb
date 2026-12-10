@@ -1,37 +1,37 @@
 <!-- Analytics Header -->
-<div class="bg-gray-900 rounded-xl p-6 border border-gray-800 shadow-lg mb-8">
+<div class="bg-plum-900 rounded-xl p-6 border border-plum-800 shadow-lg mb-8">
   <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
     <div>
       <h1 class="text-2xl font-bold text-white">Your Activity</h1>
-      <p class="text-gray-400 mt-1">Page views over the last year</p>
+      <p class="text-plum-400 mt-1">Page views over the last year</p>
     </div>
   </div>
 </div>
 
 <!-- Statistics Cards -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
-    <div class="text-gray-400 text-sm">Total Page Views</div>
+  <div class="bg-plum-900 rounded-xl p-6 border border-plum-800">
+    <div class="text-plum-400 text-sm">Total Page Views</div>
     <div class="text-3xl font-bold text-white mt-1"><%= number_with_delimiter(@total_views) %></div>
   </div>
-  <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
-    <div class="text-gray-400 text-sm">Days Active</div>
+  <div class="bg-plum-900 rounded-xl p-6 border border-plum-800">
+    <div class="text-plum-400 text-sm">Days Active</div>
     <div class="text-3xl font-bold text-white mt-1"><%= @days_active %></div>
   </div>
-  <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
-    <div class="text-gray-400 text-sm">Most Active Day</div>
+  <div class="bg-plum-900 rounded-xl p-6 border border-plum-800">
+    <div class="text-plum-400 text-sm">Most Active Day</div>
     <div class="text-3xl font-bold text-white mt-1"><%= @max_views_per_day %> views</div>
   </div>
 </div>
 
 <!-- Activity Heatmap -->
-<div class="bg-gray-900 rounded-xl p-6 border border-gray-800 shadow-lg mb-8">
-  <h2 class="text-xl font-semibold text-gray-200 mb-4">Activity Heatmap</h2>
+<div class="bg-plum-900 rounded-xl p-6 border border-plum-800 shadow-lg mb-8">
+  <h2 class="text-xl font-semibold text-plum-200 mb-4">Activity Heatmap</h2>
 
   <div class="overflow-x-auto">
     <div class="inline-block min-w-full">
       <!-- Month labels -->
-      <div class="flex mb-2 text-xs text-gray-500">
+      <div class="flex mb-2 text-xs text-plum-500">
         <div class="w-8"></div><!-- Spacer for day labels -->
         <%
           weeks = (@start_date..@end_date).to_a.group_by { |d| d.cweek + d.cwyear * 100 }
@@ -51,7 +51,7 @@
       <!-- Heatmap grid -->
       <div class="flex">
         <!-- Day labels -->
-        <div class="flex flex-col text-xs text-gray-500 mr-1">
+        <div class="flex flex-col text-xs text-plum-500 mr-1">
           <div class="h-3 leading-3"></div>
           <div class="h-3 leading-3">M</div>
           <div class="h-3 leading-3"></div>
@@ -86,13 +86,13 @@
       </div>
 
       <!-- Legend -->
-      <div class="flex items-center justify-end gap-2 mt-4 text-xs text-gray-500">
+      <div class="flex items-center justify-end gap-2 mt-4 text-xs text-plum-500">
         <span>Less</span>
-        <div class="w-3 h-3 rounded-sm bg-gray-800"></div>
-        <div class="w-3 h-3 rounded-sm bg-orange-900"></div>
-        <div class="w-3 h-3 rounded-sm bg-orange-700"></div>
-        <div class="w-3 h-3 rounded-sm bg-orange-500"></div>
-        <div class="w-3 h-3 rounded-sm bg-orange-400"></div>
+        <div class="w-3 h-3 rounded-sm bg-plum-800"></div>
+        <div class="w-3 h-3 rounded-sm bg-purple-900"></div>
+        <div class="w-3 h-3 rounded-sm bg-purple-700"></div>
+        <div class="w-3 h-3 rounded-sm bg-purple-500"></div>
+        <div class="w-3 h-3 rounded-sm bg-purple-400"></div>
         <span>More</span>
       </div>
     </div>
@@ -101,13 +101,13 @@
 
 <!-- Top Pages -->
 <% if @top_pages.any? %>
-  <div class="bg-gray-900 rounded-xl p-6 border border-gray-800 shadow-lg">
-    <h2 class="text-xl font-semibold text-gray-200 mb-4">Most Visited Pages</h2>
+  <div class="bg-plum-900 rounded-xl p-6 border border-plum-800 shadow-lg">
+    <h2 class="text-xl font-semibold text-plum-200 mb-4">Most Visited Pages</h2>
     <div class="space-y-3">
       <% @top_pages.each do |path, count| %>
-        <div class="flex justify-between items-center p-3 bg-gray-800 rounded-lg">
-          <span class="text-gray-300 font-mono text-sm"><%= path %></span>
-          <span class="text-orange-400 font-semibold"><%= count %> views</span>
+        <div class="flex justify-between items-center p-3 bg-plum-800 rounded-lg">
+          <span class="text-plum-300 font-mono text-sm"><%= path %></span>
+          <span class="text-purple-400 font-semibold"><%= count %> views</span>
         </div>
       <% end %>
     </div>

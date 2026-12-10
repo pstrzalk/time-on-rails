@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+/*
+  Purple theme. `plum` is a purple-tinted neutral scale used for surfaces,
+  borders and muted text; Tailwind's `purple` is the accent.
+*/
+@theme {
+  --color-plum-50: oklch(0.97 0.01 300);
+  --color-plum-100: oklch(0.94 0.02 300);
+  --color-plum-200: oklch(0.88 0.03 300);
+  --color-plum-300: oklch(0.80 0.04 300);
+  --color-plum-400: oklch(0.69 0.05 300);
+  --color-plum-500: oklch(0.56 0.06 300);
+  --color-plum-600: oklch(0.45 0.07 300);
+  --color-plum-700: oklch(0.36 0.07 300);
+  --color-plum-800: oklch(0.28 0.07 300);
+  --color-plum-900: oklch(0.21 0.06 300);
+  --color-plum-950: oklch(0.15 0.05 300);
+}
